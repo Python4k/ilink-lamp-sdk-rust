@@ -23,7 +23,7 @@
 | 2.5 Command methods (on/off/rgb/white/effect) | ✅ Done | turn_on/off, set_rgb, set_white, set_effect |
 | 2.6 State cache | ✅ Done | LampState cached locally, updated after each command |
 | 2.7 Disconnect + Drop | ✅ Done | Graceful disconnect, best-effort on drop |
-| 2.8 Example voice_assistant.rs | ⬜ Pending | |
+| 2.8 Example voice_assistant.rs | ✅ Done | Demo for voice assistant use case |
 
 ## Phase 3: ilink-sdk-embedded (ESP32)
 
@@ -58,11 +58,11 @@
 ---
 
 ## Current Position
-**Next task:** 2.8 — Create voice_assistant example for ilink-sdk
+**Next task:** 3.1 — ilink-sdk-embedded dependencies and target config
 
 ## Completed Commits
 - `init: add SPEC, PLAN, PROGRESS, AGENTS`
 - `1.1: create cargo workspace with 3 crates`
 - `1.2-1.5: implement protocol types, checksum, packet build/parse`
 - `1.7: add documentation to all public API`
-- `2.1-2.7: implement ilink-sdk with btleplug, commands, state cache`
+- `2.1-2.8: implement ilink-sdk with btleplug, commands, state cache, example`
