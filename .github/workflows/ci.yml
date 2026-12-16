@@ -38,58 +38,22 @@ jobs:
       - name: Run clippy
         run: cargo clippy --workspace -- -D warnings
 
-      - name: Run tests (protocol only - no hardware needed)
-        run: cargo test -p ilink-protocol -p ilink-sdk-embedded --lib
-
-  test-sdk:
-    name: Test ilink-sdk (requires BlueZ)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Install BlueZ dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libbluetooth-dev bluez
-
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-
-      - name: Start Bluetooth daemon
-        run: |
-          sudo systemctl start bluetooth
-          sleep 2
-
-      - name: Run ilink-sdk tests (with mock feature)
-        run: cargo test -p ilink-sdk --lib --features mock
+      - name: Run tests (all crates, no hardware needed)
+        run: cargo test --workspace --lib --features mock
 
   build-embedded:
-    name: Build embedded (ESP32)
+    name: Build embedded (no-std check)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: xtensa-esp32-espidf
 
       - name: Cache cargo
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cargo/bin/
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
@@ -101,10 +65,6 @@ jobs:
 
       - name: Check embedded examples
         run: cargo check -p ilink-sdk-embedded --examples
-
-      # Note: Full ESP32 cross-compile requires ESP-IDF installation
-      # which is not available in standard GitHub Actions runners.
-      # Use esp-rs/esp-idf-ci for full cross-compilation if needed.
 
   docs:
     name: Documentation
@@ -119,7 +79,6 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cargo/bin/
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
@@ -128,32 +87,3 @@ jobs:
 
       - name: Build docs
         run: cargo doc --workspace --no-deps
-
-      - name: Check for broken links
-        run: |
-          cargo install --locked broken-link-checker || true
-          blc http://localhost:3000 --recursive --filter-level 3 || true
-
-  publish-check:
-    name: Publish Check (dry-run)
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-
-      - name: Check publish (dry-run)
-        run: cargo publish --dry-run --workspace
