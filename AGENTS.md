@@ -11,6 +11,27 @@ cargo build --workspace
 cargo build -p ilink-protocol
 cargo build -p ilink-sdk
 cargo build -p ilink-sdk-embedded --target xtensa-esp32-espidf
+
+# FFI crates (Phase 6)
+cargo build -p ilink-ffi        # cdylib: .so/.dll/.dylib
+cargo build -p ilink-python     # maturin build
+cargo build -p ilink-node       # napi build
+cargo build -p ilink-uniffi     # uniffi bindings
+```
+
+### FFI Build (Phase 6)
+```bash
+# C FFI
+cbindgen --crate ilink-ffi --output include/ilink.h
+
+# Python wheel
+cd ilink-python && maturin build --release -o ../dist
+
+# Node.js native addon
+cd ilink-node && napi build --release
+
+# Uniffi bindings (Swift/Kotlin/C#/Go)
+cd ilink-uniffi && cargo build --features uniffi
 ```
 
 ### Test

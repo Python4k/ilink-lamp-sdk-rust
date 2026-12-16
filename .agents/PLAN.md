@@ -6,9 +6,11 @@
 graph TD
     A[1. Workspace + ilink-protocol] --> B[2. ilink-sdk (Linux)]
     A --> C[3. ilink-sdk-embedded (ESP32)]
+    A --> F[6. FFI/multi-language]
     B --> D[4. Examples + Tests]
     C --> D
     D --> E[5. CI + Docs]
+    F --> G[7. Publish packages]
 ```
 
 ---
@@ -107,6 +109,60 @@ Phase 5 (CI/Docs):
 
 ---
 
+## 6. FFI/multi-language (после 1.7, параллельно с 2-4)
+
+| # | Задача | Зависит от | Как проверяется |
+|---|--------|------------|-----------------|
+| 6.1 | `ilink-protocol`: добавить `crate-type = ["rlib", "cdylib"]` + FFI функции (`extern "C"`) | 1.7 | `cargo build --lib` создаёт `.so`/`.dll`/`.dylib` |
+| 6.2 | `ilink-ffi` крейт: C API (`ilink_build_*`, `ilink_free`) + `cbindgen` для `ilink.h` | 6.1 | `cbindgen` генерирует корректный `.h` |
+| 6.3 | `ilink-python` крейт: `pyo3` + `maturin` конфиг | 6.1 | `maturin build --release` создаёт `.whl` |
+| 6.4 | `ilink-node` крейт: `napi-rs` конфиг | 6.1 | `napi build --release` создаёт `.node` |
+| 6.5 | `ilink-uniffi` крейт: `uniffi` конфиг для Swift/Kotlin/C#/Go | 6.1 | `cargo build --features uniffi` генерирует bindings |
+| 6.6 | CI: сборка всех артефактов (`.so`, `.dll`, `.dylib`, `.whl`, `.node`) | 6.2-6.5 | GitHub Actions artefacts |
+
+> **Независимые подзадачи:** 6.2-6.5 — параллельно после 6.1
+
+---
+
+## 7. Publish packages (после 6)
+
+| # | Задача | Зависит от | Как проверяется |
+|---|--------|------------|-----------------|
+| 7.1 | `ilink-protocol` → crates.io | 6.1 | `cargo publish --dry-run` |
+| 7.2 | `ilink-ffi` артефакты → GitHub Releases (`.so`, `.dll`, `.dylib`, `ilink.h`) | 6.2 | CI upload artefacts |
+| 7.3 | `ilink-python` → PyPI via `maturin publish` | 6.3 | Тестовый `pip install ilink` |
+| 7.4 | `ilink-node` → npm via `npm publish` | 6.4 | Тестовый `npm install ilink` |
+| 7.5 | `ilink-uniffi` bindings → отдельные репозитории/пакеты | 6.5 | Проверка генерации |
+
+---
+
+## Порядок выполнения (кратко)
+
+```
+Phase 1 (база):
+  1.1 → 1.2 → [1.3, 1.4, 1.5] параллельно → 1.6 → 1.7
+
+Phase 2 (Linux SDK):
+  2.1 → [2.2, 2.3] → 2.4 → [2.5, 2.6] → 2.7 → 2.8
+
+Phase 3 (ESP32 SDK):
+  3.1 → [3.2, 3.3] → 3.4 → 3.5 → 3.6
+
+Phase 4 (Тесты/Примеры):
+  [4.1, 4.2] параллельно → [4.3, 4.4]
+
+Phase 5 (CI/Docs):
+  5.1 → 5.2 → [5.3, 5.4, 5.5]
+
+Phase 6 (FFI/multi-language):
+  6.1 → [6.2, 6.3, 6.4, 6.5] параллельно → 6.6
+
+Phase 7 (Publish):
+  7.1 → [7.2, 7.3, 7.4, 7.5] параллельно
+```
+
+---
+
 ## Параллелизируемые блоки
 
 | Блок | Задачи | Примечание |
@@ -116,6 +172,8 @@ Phase 5 (CI/Docs):
 | Embedded transport | 3.2, 3.3 | После 3.1 |
 | Tests | 4.1, 4.2 | Разные крейты, можно в CI параллельно |
 | Docs | 5.3, 5.4, 5.5 | В конце |
+| FFI targets | 6.2, 6.3, 6.4, 6.5 | После 6.1 — независимые крейты |
+| Publish targets | 7.2, 7.3, 7.4, 7.5 | После 7.1 — независимые пакеты |
 
 ---
 

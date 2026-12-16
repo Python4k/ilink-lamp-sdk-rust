@@ -35,8 +35,16 @@ Rust SDK для управления лампами iLink через Bluetooth L
 ### Платформы
 | Крейт | Платформа | BLE бэкенд | Async/Blocking |
 |-------|-----------|------------|----------------|
-| `ilink-sdk` | Linux, RPi (x86_64, aarch64, armv7) | btleplug | async (Tokio) |
+| `ilink-sdk` | Linux, RPi, Windows (x86_64, aarch64, armv7) | btleplug | async (Tokio) |
 | `ilink-sdk-embedded` | ESP32 (esp-idf) | esp-idf-svc (NimBLE) | blocking |
+
+### FFI / Multi-language support (планируется)
+| Крейт | Язык | Инструмент | Артефакт |
+|---------|------|------------|----------|
+| `ilink-ffi` | C/C++ | `cbindgen` | `.so`/`.dll`/`.dylib` + `ilink.h` |
+| `ilink-python` | Python | `pyo3` + `maturin` | `.whl` (manylinux/macos/windows) |
+| `ilink-node` | Node.js | `napi-rs` | `.node` (native addon) |
+| `ilink-uniffi` | Swift, Kotlin, C#, Go | `uniffi` | bindings + `.so`/`.dll`/`.dylib` |
 
 ### Протокол
 - Заголовок: `0x55 0xAA`
@@ -94,8 +102,16 @@ let state = lamp.state();  // мгновенно, из кэша
 - [ ] Пример `examples/esp32_basic.rs` — минимальный скетч для ESP32
 - [ ] Компиляция под `xtensa-esp32-espidf` (проверка `cargo check --target=...`)
 
+### FFI / Multi-language (Phase 6)
+- [ ] `ilink-protocol`: `crate-type = ["rlib", "cdylib"]` + FFI функции (`extern "C"`)
+- [ ] `ilink-ffi` крейт: C API (`ilink_build_*`, `ilink_free`) + `cbindgen` → `ilink.h`
+- [ ] `ilink-python` крейт: `pyo3` + `maturin` → `.whl`
+- [ ] `ilink-node` крейт: `napi-rs` → `.node`
+- [ ] `ilink-uniffi` крейт: `uniffi` → bindings для Swift/Kotlin/C#/Go
+- [ ] CI: сборка артефактов для Linux/macOS/Windows (`.so`, `.dll`, `.dylib`, `.whl`, `.node`)
+
 ### Общее
-- [ ] Cargo workspace с тремя крейтами
-- [ ] `README.md` с инструкциями для Linux и ESP32
+- [ ] Cargo workspace с тремя крейтами (+ FFI крейты в будущем)
+- [ ] `README.md` с инструкциями для Linux, Windows, ESP32
 - [ ] `CHANGELOG.md`
 - [ ] CI: `cargo test`, `cargo clippy`, `cargo fmt --check` для всех крейтов
