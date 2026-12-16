@@ -5,9 +5,12 @@
 
 #![warn(missing_docs)]
 
-// Modules will be implemented in Phase 3
-// pub mod client;
-// pub mod transport;
+pub mod client;
+pub mod error;
+pub mod transport;
 
-// pub use client::IlinkLampBlocking;
-// pub use transport::BleTransport;
+pub use client::IlinkLampBlocking;
+pub use error::{IlinkError, IlinkResult};
+#[cfg(feature = "esp32")]
+pub use transport::EspBleTransport;
+pub use transport::{write_packet, BleTransport};

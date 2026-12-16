@@ -8,10 +8,14 @@ description = "iLink lamp SDK for ESP32 (blocking, esp-idf-svc)"
 
 [features]
 default = []
+esp32 = ["esp-idf-svc", "esp-idf-hal"]
 
 [dependencies]
 ilink-protocol = { path = "../ilink-protocol", default-features = false }
 thiserror = { workspace = true }
-# ESP32 dependencies are optional and will be configured by the user
-# esp-idf-svc = { version = "0.48", optional = true }
-# esp-idf-hal = { version = "0.48", optional = true }
+esp-idf-svc = { version = "0.48", optional = true }
+# esp-idf-hal version must match what esp-idf-svc expects (0.43 for 0.48)
+esp-idf-hal = { version = "0.43", optional = true }
+
+[dev-dependencies]
+mockall = { workspace = true }

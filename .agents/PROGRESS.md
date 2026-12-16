@@ -29,10 +29,10 @@
 
 | Task | Status | Notes |
 |------|--------|-------|
-| 3.1 Dependencies + target config | ⬜ Pending | |
-| 3.2 BleTransport trait (blocking) | ⬜ Pending | |
-| 3.3 EspBleTransport impl | ⬜ Pending | |
-| 3.4 IlinkLampBlocking | ⬜ Pending | |
+| 3.1 Dependencies + target config | ✅ Done | esp-idf-svc 0.48, esp-idf-hal 0.43, feature-gated |
+| 3.2 BleTransport trait (blocking) | ✅ Done | Blocking trait with write, is_connected, disconnect |
+| 3.3 EspBleTransport impl | ✅ Done | Uses GattCharacteristic from esp-idf-svc |
+| 3.4 IlinkLampBlocking | ✅ Done | Blocking client with all commands, state cache |
 | 3.5 Example esp32_basic.rs | ⬜ Pending | |
 | 3.6 Embedded README | ⬜ Pending | |
 
@@ -58,7 +58,7 @@
 ---
 
 ## Current Position
-**Next task:** 3.1 — ilink-sdk-embedded dependencies and target config
+**Next task:** 3.5 — Create esp32_basic example for ilink-sdk-embedded
 
 ## Completed Commits
 - `init: add SPEC, PLAN, PROGRESS, AGENTS`
@@ -66,3 +66,4 @@
 - `1.2-1.5: implement protocol types, checksum, packet build/parse`
 - `1.7: add documentation to all public API`
 - `2.1-2.8: implement ilink-sdk with btleplug, commands, state cache, example`
+- `3.1-3.4: implement ilink-sdk-embedded with esp-idf-svc, blocking transport, client`
