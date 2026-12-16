@@ -1,0 +1,64 @@
+# Progress Log — iLink Lamp SDK
+
+## Phase 1: Workspace + ilink-protocol
+
+| Task | Status | Notes |
+|------|--------|-------|
+| 1.1 Cargo workspace + 3 crates | ⬜ Pending | |
+| 1.2 Protocol types (Packet, Command, etc.) | ⬜ Pending | |
+| 1.3 build_packet() with checksum | ⬜ Pending | |
+| 1.4 parse_packet() with validation | ⬜ Pending | |
+| 1.5 checksum function | ⬜ Pending | |
+| 1.6 Feature `alloc` / no_std | ⬜ Pending | |
+| 1.7 Documentation | ⬜ Pending | |
+
+## Phase 2: ilink-sdk (Linux)
+
+| Task | Status | Notes |
+|------|--------|-------|
+| 2.1 Dependencies + Cargo.toml | ⬜ Pending | |
+| 2.2 IlinkError enum | ⬜ Pending | |
+| 2.3 BleTransport trait + BtleplugTransport | ⬜ Pending | |
+| 2.4 IlinkLamp discover_one/connect | ⬜ Pending | |
+| 2.5 Command methods (on/off/rgb/white/effect) | ⬜ Pending | |
+| 2.6 State cache | ⬜ Pending | |
+| 2.7 Disconnect + Drop | ⬜ Pending | |
+| 2.8 Example voice_assistant.rs | ⬜ Pending | |
+
+## Phase 3: ilink-sdk-embedded (ESP32)
+
+| Task | Status | Notes |
+|------|--------|-------|
+| 3.1 Dependencies + target config | ⬜ Pending | |
+| 3.2 BleTransport trait (blocking) | ⬜ Pending | |
+| 3.3 EspBleTransport impl | ⬜ Pending | |
+| 3.4 IlinkLampBlocking | ⬜ Pending | |
+| 3.5 Example esp32_basic.rs | ⬜ Pending | |
+| 3.6 Embedded README | ⬜ Pending | |
+
+## Phase 4: Tests + Examples
+
+| Task | Status | Notes |
+|------|--------|-------|
+| 4.1 ilink-sdk mock tests | ⬜ Pending | |
+| 4.2 ilink-sdk-embedded mock tests | ⬜ Pending | |
+| 4.3 voice_assistant example | ⬜ Pending | |
+| 4.4 esp32_basic build check | ⬜ Pending | |
+
+## Phase 5: CI + Docs
+
+| Task | Status | Notes |
+|------|--------|-------|
+| 5.1 GH Actions: test/clippy/fmt | ⬜ Pending | |
+| 5.2 ESP32 cross-compile CI | ⬜ Pending | |
+| 5.3 README.md | ⬜ Pending | |
+| 5.4 CHANGELOG.md | ⬜ Pending | |
+| 5.5 cargo publish --dry-run | ⬜ Pending | |
+
+---
+
+## Current Position
+**Next task:** 1.1 — Create Cargo workspace with 3 crates
+
+## Completed Commits
+*None yet*
