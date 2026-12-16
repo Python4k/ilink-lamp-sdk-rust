@@ -8,6 +8,7 @@ A Rust SDK for controlling iLink smart lamps via Bluetooth Low Energy.
 
 Supports:
 - **Linux/Raspberry Pi** (async, `btleplug`) — `ilink-sdk`
+- **Windows 10/11** (async, `btleplug`) — `ilink-sdk`
 - **ESP32** (blocking, `esp-idf-svc`) — `ilink-sdk-embedded`
 
 ## Features
@@ -135,13 +136,13 @@ The SDK implements the iLink BLE protocol:
 
 | Crate | Platform | Async | BLE Backend |
 |-------|----------|-------|-------------|
-| `ilink-sdk` | Linux, RPi | ✅ | `btleplug` |
+| `ilink-sdk` | Linux, RPi, Windows | ✅ | `btleplug` |
 | `ilink-sdk-embedded` | ESP32 | ❌ | `esp-idf-svc` |
 | `ilink-protocol` | All | - | Protocol only (no BLE) |
 
 ## Examples
 
-- `cargo run --example voice_assistant --features btleplug` — Voice assistant demo (Linux)
+- `cargo run --example voice_assistant --features btleplug` — Voice assistant demo (Linux, Windows)
 - `cargo run --example esp32_basic --features esp32 --target xtensa-esp32-espidf` — ESP32 template
 
 ## License
