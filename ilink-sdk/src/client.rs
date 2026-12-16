@@ -139,19 +139,21 @@ impl IlinkLamp {
 
     /// Send a raw packet
     pub async fn send_packet(&mut self, packet: &Packet) -> IlinkResult<()> {
-        self.send_command(packet.as_bytes()).await
+        let device = self.device.lock().await;
+        let device = device.as_ref().ok_or(IlinkError::NotConnected)?;
+        device.write_packet(packet).await
     }
 
     async fn send_command(&mut self, packet: &[u8]) -> IlinkResult<()> {
         let device = self.device.lock().await;
         let device = device.as_ref().ok_or(IlinkError::NotConnected)?;
-        // We need to write raw bytes, so use the peripheral directly
+        // Write raw bytes with WithResponse (matching ConnectedDevice::write_packet)
         device
             .peripheral
             .write(
                 &device.write_char,
                 packet,
-                btleplug::api::WriteType::WithoutResponse,
+                btleplug::api::WriteType::WithResponse,
             )
             .await
             .map_err(IlinkError::BleError)?;

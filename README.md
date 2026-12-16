@@ -57,6 +57,55 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+## Quick Start (Windows)
+
+### Requirements
+- Windows 10/11 with Bluetooth 4.0+ adapter
+- Rust toolchain (`rustup`)
+
+### Setup
+```bash
+# 1. Install Rust if not already
+# https://rustup.rs/
+
+# 2. Add to your Cargo.toml
+[dependencies]
+ilink-sdk = { git = "https://github.com/python4k/ilink-lamp-sdk-rust" }
+tokio = { version = "1", features = ["full"] }
+```
+
+### Run
+```rust
+use ilink_sdk::IlinkLamp;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Auto-discover and connect
+    let mut lamp = IlinkLamp::new().await?;
+    lamp.discover_one().await?;
+
+    // Control the lamp
+    lamp.turn_on().await?;
+    lamp.set_rgb(255, 100, 0).await?;  // Orange
+
+    lamp.turn_off().await?;
+    lamp.disconnect().await?;
+    Ok(())
+}
+```
+
+### Build & Run
+```bash
+cargo build --release --features btleplug
+cargo run --release --features btleplug --example voice_assistant
+```
+
+### Windows Notes
+- **No sudo needed** — Windows handles Bluetooth permissions via OS
+- **Bluetooth must be enabled** in Settings → Devices → Bluetooth
+- **Pairing not required** — the SDK connects directly via GATT
+- **Multiple adapters** — btleplug uses the first available adapter
+
 ## Quick Start (ESP32)
 
 ```rust

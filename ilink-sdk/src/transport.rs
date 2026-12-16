@@ -21,8 +21,10 @@ impl ConnectedDevice {
     /// Write a packet to the device
     pub async fn write_packet(&self, packet: &Packet) -> IlinkResult<()> {
         let data = packet.as_bytes();
+        // Use WithResponse (write with response) as some iLink lamps
+        // only support write-with-response, not write-without-response
         self.peripheral
-            .write(&self.write_char, data, WriteType::WithoutResponse)
+            .write(&self.write_char, data, WriteType::WithResponse)
             .await
             .map_err(IlinkError::BleError)?;
         Ok(())
