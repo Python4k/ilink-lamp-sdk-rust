@@ -7,15 +7,18 @@ repository = { workspace = true }
 description = "iLink lamp SDK for Linux/RPi (async, btleplug)"
 
 [features]
-default = []
+default = ["btleplug"]
+btleplug = ["dep:btleplug", "dep:tokio"]
 mock = ["dep:mockall"]
 
 [dependencies]
 ilink-protocol = { path = "../ilink-protocol" }
+thiserror = { workspace = true }
 btleplug = { workspace = true, optional = true }
 tokio = { workspace = true, optional = true }
-thiserror = { workspace = true }
 mockall = { workspace = true, optional = true }
+async-trait = { workspace = true }
+uuid = { workspace = true }
 
 [dev-dependencies]
 mockall = { workspace = true }

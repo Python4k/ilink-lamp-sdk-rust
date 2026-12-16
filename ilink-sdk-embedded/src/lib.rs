@@ -5,8 +5,9 @@
 
 #![warn(missing_docs)]
 
-pub mod client;
-pub mod transport;
+// Modules will be implemented in Phase 3
+// pub mod client;
+// pub mod transport;
 
-pub use client::IlinkLampBlocking;
-pub use transport::BleTransport;
+// pub use client::IlinkLampBlocking;
+// pub use transport::BleTransport;

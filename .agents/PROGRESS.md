@@ -16,13 +16,13 @@
 
 | Task | Status | Notes |
 |------|--------|-------|
-| 2.1 Dependencies + Cargo.toml | ⬜ Pending | |
-| 2.2 IlinkError enum | ⬜ Pending | |
-| 2.3 BleTransport trait + BtleplugTransport | ⬜ Pending | |
-| 2.4 IlinkLamp discover_one/connect | ⬜ Pending | |
-| 2.5 Command methods (on/off/rgb/white/effect) | ⬜ Pending | |
-| 2.6 State cache | ⬜ Pending | |
-| 2.7 Disconnect + Drop | ⬜ Pending | |
+| 2.1 Dependencies + Cargo.toml | ✅ Done | btleplug, tokio, thiserror, async-trait, uuid |
+| 2.2 IlinkError enum | ✅ Done | NotConnected, DeviceNotFound, BleError, ProtocolError, etc. |
+| 2.3 BtleplugTransport | ✅ Done | discover_and_connect, connect, disconnect, write_packet |
+| 2.4 IlinkLamp discover_one/connect | ✅ Done | Auto-discovery by service UUID, manual connect |
+| 2.5 Command methods (on/off/rgb/white/effect) | ✅ Done | turn_on/off, set_rgb, set_white, set_effect |
+| 2.6 State cache | ✅ Done | LampState cached locally, updated after each command |
+| 2.7 Disconnect + Drop | ✅ Done | Graceful disconnect, best-effort on drop |
 | 2.8 Example voice_assistant.rs | ⬜ Pending | |
 
 ## Phase 3: ilink-sdk-embedded (ESP32)
@@ -58,10 +58,11 @@
 ---
 
 ## Current Position
-**Next task:** 2.1 — ilink-sdk dependencies and Cargo.toml setup
+**Next task:** 2.8 — Create voice_assistant example for ilink-sdk
 
 ## Completed Commits
 - `init: add SPEC, PLAN, PROGRESS, AGENTS`
 - `1.1: create cargo workspace with 3 crates`
 - `1.2-1.5: implement protocol types, checksum, packet build/parse`
 - `1.7: add documentation to all public API`
+- `2.1-2.7: implement ilink-sdk with btleplug, commands, state cache`
