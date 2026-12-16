@@ -69,3 +69,5 @@
 - `3.1-3.5: implement ilink-sdk-embedded with esp-idf-svc, blocking transport, client, example`
 - `4.1-4.4: tests and examples complete`
 - `5.1-5.4: CI, README, CHANGELOG`
+- `fix: use WriteType::WithResponse for iLink lamp compatibility; add Windows README; clean up debug logging`
+- `docs: add Windows support to README`
