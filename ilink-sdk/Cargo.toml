@@ -1,0 +1,21 @@
+[package]
+name = "ilink-sdk"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+description = "iLink lamp SDK for Linux/RPi (async, btleplug)"
+
+[features]
+default = []
+mock = ["dep:mockall"]
+
+[dependencies]
+ilink-protocol = { path = "../ilink-protocol" }
+btleplug = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+thiserror = { workspace = true }
+mockall = { workspace = true, optional = true }
+
+[dev-dependencies]
+mockall = { workspace = true }

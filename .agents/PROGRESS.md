@@ -4,13 +4,13 @@
 
 | Task | Status | Notes |
 |------|--------|-------|
-| 1.1 Cargo workspace + 3 crates | ⬜ Pending | |
-| 1.2 Protocol types (Packet, Command, etc.) | ⬜ Pending | |
-| 1.3 build_packet() with checksum | ⬜ Pending | |
-| 1.4 parse_packet() with validation | ⬜ Pending | |
-| 1.5 checksum function | ⬜ Pending | |
-| 1.6 Feature `alloc` / no_std | ⬜ Pending | |
-| 1.7 Documentation | ⬜ Pending | |
+| 1.1 Cargo workspace + 3 crates | ✅ Done | Created workspace with ilink-protocol, ilink-sdk, ilink-sdk-embedded |
+| 1.2 Protocol types (Packet, Command, etc.) | ✅ Done | Packet, Command, SubCommand, Effect, RgbColor, Power, LampState |
+| 1.3 build_packet() with checksum | ✅ Done | PacketBuilder::build() creates correct packets matching JS examples |
+| 1.4 parse_packet() with validation | ✅ Done | Packet::parse() validates header, length, command, checksum |
+| 1.5 checksum function | ✅ Done | Two's complement checksum verified against all 8 JS examples |
+| 1.6 Feature `alloc` / no_std | ⏭️ Skipped | Simplified to std crate (embedded uses esp-idf-svc which requires std) |
+| 1.7 Documentation | ✅ Done | All public API documented, clippy passes with -D warnings |
 
 ## Phase 2: ilink-sdk (Linux)
 
@@ -58,7 +58,10 @@
 ---
 
 ## Current Position
-**Next task:** 1.1 — Create Cargo workspace with 3 crates
+**Next task:** 2.1 — ilink-sdk dependencies and Cargo.toml setup
 
 ## Completed Commits
-*None yet*
+- `init: add SPEC, PLAN, PROGRESS, AGENTS`
+- `1.1: create cargo workspace with 3 crates`
+- `1.2-1.5: implement protocol types, checksum, packet build/parse`
+- `1.7: add documentation to all public API`

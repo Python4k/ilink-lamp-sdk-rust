@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "ilink-protocol",
+    "ilink-sdk",
+    "ilink-sdk-embedded",
+]
+exclude = []
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/python4k/ilink-lamp-sdk-rust"
+description = "iLink Smart Lamp Bluetooth SDK for Rust"
+
+[workspace.dependencies]
+# Protocol crate deps
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+
+# ilink-sdk deps
+btleplug = "0.12"
+tokio = { version = "1.38", features = ["macros", "rt-multi-thread", "time"] }
+mockall = "0.12"
+
+# ilink-sdk-embedded deps (configured in their Cargo.toml)
+
+[profile.dev]
+opt-level = 1
+debug = true
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

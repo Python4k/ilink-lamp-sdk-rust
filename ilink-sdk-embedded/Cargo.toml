@@ -1,0 +1,17 @@
+[package]
+name = "ilink-sdk-embedded"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+description = "iLink lamp SDK for ESP32 (blocking, esp-idf-svc)"
+
+[features]
+default = []
+
+[dependencies]
+ilink-protocol = { path = "../ilink-protocol", default-features = false }
+thiserror = { workspace = true }
+# ESP32 dependencies are optional and will be configured by the user
+# esp-idf-svc = { version = "0.48", optional = true }
+# esp-idf-hal = { version = "0.48", optional = true }
