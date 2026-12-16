@@ -33,7 +33,7 @@
 | 3.2 BleTransport trait (blocking) | ✅ Done | Blocking trait with write, is_connected, disconnect |
 | 3.3 EspBleTransport impl | ✅ Done | Uses GattCharacteristic from esp-idf-svc |
 | 3.4 IlinkLampBlocking | ✅ Done | Blocking client with all commands, state cache |
-| 3.5 Example esp32_basic.rs | ⬜ Pending | |
+| 3.5 Example esp32_basic.rs | ✅ Done | Template for ESP32 with esp-idf-svc |
 | 3.6 Embedded README | ⬜ Pending | |
 
 ## Phase 4: Tests + Examples
