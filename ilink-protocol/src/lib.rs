@@ -13,7 +13,7 @@ pub mod state;
 
 pub use commands::{Command, Effect, RgbColor, SubCommand};
 pub use error::{ProtocolError, ProtocolResult};
-pub use packet::{Packet, PacketBuilder, builders};
+pub use packet::{builders, Packet, PacketBuilder};
 pub use state::LampState;
 
 /// Protocol constants
