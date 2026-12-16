@@ -148,4 +148,4 @@ The SDK implements the iLink BLE protocol:
 ## License
 
 Licensed under either of:
-- MIT license ([LICENSE](LICENSE) or http://opensource.org/licenses/MIT)
+- MIT license ([LICENSE](LICENSE))
